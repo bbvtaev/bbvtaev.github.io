@@ -1,137 +1,89 @@
-export interface Project {
-  id: string; 
+/*
+ * All site content lives here, so new materials only need to change this file.
+ * A link that is left out (no href / undefined) is simply not rendered.
+ */
+
+export interface WorkItem {
   name: string;
-  desc: string;
-  technologies: string[];
+  note: string;
+  /** Small purple tag under the card, e.g. where the project started. */
+  since?: string;
 
-  fullDescription?: string; 
-  process?: {
-    title: string;
-    description: string;
-  }[];
-  
-  challenges?: string[];
-  results?: string[];  
-  links?: {
-    github?: string;
-    live?: string;
-  };
+  /* Shown in the side card that opens on click. Each part appears only when filled in. */
+  /** A paragraph or two: what the project is and why it mattered. */
+  about?: string;
+  /** What you did, one point per line. */
+  did?: string[];
+  /** Tools, e.g. ['Go', 'PostgreSQL', 'Kafka']. */
+  stack?: string[];
 }
 
-export interface Experience {
-  id: string;
-  company: string;
-  period: string;
-  role: string;
-  description: string;
-  projects: Project[];
+export interface Team {
+  name: string;
+  meta: string;
+  href?: string;
+  /** A line under the company name. */
+  note?: string;
+  items: WorkItem[];
 }
 
-export const experiences: Experience[] = [
+export const profile = {
+  shortName: 'Bakar',
+  /** A friendly line above the title: what this page is for. */
+  note: 'Use this page to get to know me before an interview, or just because you’re curious :)',
+  title: 'IT specialist',
+  sub: 'Architecture, backend and the whole workflow, end to end.',
+  lead: 'I’ve moved to Serbia, and now I’m looking for the next big step: a long-term contract with a US team building something serious. I want to be the person you hand the hardest part of the system to, from the architecture to the code that runs it.',
+  /** The header avatar: shown small, grows on hover. */
+  photo: '/assets/bakar.jpg',
+  location: 'Belgrade, Serbia',
+
+  email: 'bbvtaev@gmail.com',
+  phone: { label: '+381 65 3746 170', href: 'tel:+381653746170' },
+  telegram: { label: '@bbvtaev', href: 'https://t.me/bbvtaev' },
+  github: undefined as string | undefined,
+  linkedin: undefined as string | undefined,
+  cv: undefined as string | undefined,
+};
+
+export const teams: Team[] = [
   {
-    id: 'redlab',
-    company: 'RedLab',
-    period: 'Апрель 2024 - Текущее время',
-    role: 'Golang Developer',
-    description: 'Работаю в команде продукта над платежным агрегатором. Работал над 4 проектами взаимодействующими с пользователями системы: 2 платежные страницы, личный кабинет пользователя и панель администратора.',
-    projects: [
-      {
-        id: 'admin-backend',
-        name: 'Admin Panel',
-        desc: 'Админская панель управления.',
-        technologies: ['Go', 'React', 'REST API']
-      },
-      {
-        id: 'payment-page-p2p',
-        name: 'Payment Page',
-        desc: 'Платежная страница для проведения p2p сделок.',
-        technologies: ['Go', 'React', 'REST API']
-      },
-      {
-        id: 'payment-page-h2h',
-        name: 'Payment Page',
-        desc: 'Платежная страница для проведения бесшовных (seamless) сделок.',
-        technologies: ['Go', 'React', 'REST API']
-      },
-      {
-        id: 'merchant-backend',
-        name: 'Merchant Panel',
-        desc: 'Личный кабинет пользователя.',
-        technologies: ['Go', 'React', 'REST API']
-      }
-    ]
+    name: 'AltPay',
+    meta: 'Contract · Aug 2024 – now',
+    items: [
+      { name: 'Traders platform', note: 'New P2P product' },
+      { name: 'Billing', note: 'Redesign and rewrite' },
+      { name: 'Export service', note: 'ClickHouse to S3' },
+      { name: 'Payment gateway', note: 'Pay-ins and payouts' },
+      { name: 'Admin panel', note: 'Internal tools', since: 'Since RedLab · 2023' },
+      { name: 'Merchant back office', note: 'For merchants', since: 'Since RedLab · 2023' },
+    ],
   },
   {
-    id: 'approfy',
-    company: 'Approfy',
-    period: 'Январь 2023 - Март 2024',
-    role: 'Golang Developer',
-    description: 'Работал в продуктовой команде над масштабируемыми Backend-решениями. Прошел путь от исправления технического долга в инфраструктуре до проектирования систем с большой пропускной способностью (10M+).',
-    projects: [
-      {
-        id: 'data-unload',
-        name: 'Data Unloader',
-        desc: 'Система потокового экспорта данных на 10М+ записей.',
-        technologies: ['Go', 'PostgreSQL', 'Docker'],
-        fullDescription: 'Перед командой стояла задача обеспечить экспорт огромных массивов данных без падения производительности основной БД и перерасхода оперативной памяти.',
-        process: [
-          {
-            title: 'Выбор стратегии чтения',
-            description: 'Вместо обычной выгрузки через SELECT ALL был реализован курсорный подход (Keyset Pagination), что позволило читать данные фиксированными пачками.'
-          },
-          {
-            title: 'Потоковая обработка (Streaming)',
-            description: 'Использовал каналы в Go для передачи данных от парсера к энкодеру в реальном времени, что снизило потребление RAM до стабильных 50МБ.'
-          }
-        ],
-        challenges: [
-          'Ограничение памяти в Docker-контейнере (128MB).',
-          'Медленные JOIN-ы на таблицах с миллионами записей.'
-        ],
-        results: [
-          'Было достигнуто время генерации отчета за 2 минуты.',
-          'Система успешно обрабатывает файлы размером до 5ГБ.'
-        ]
-      },
-      {
-        id: 'notifications',
-        name: 'Notifications Service',
-        desc: 'Система гарантированной доставки Push-уведомлений.',
-        technologies: ['Go', 'PostgreSQL', 'Redis', 'RabbitMQ', 'FCM'],
-        fullDescription: 'Существующая система рассылок работала синхронно и падала, при увеличении нагрузки. Задача была создать отказоустойчивый сервис, который принимает пачку уведомлений, буферизирует их и гарантированно доставляет пользователям, соблюдая лимиты провайдера.',
-        process: [
-          {
-            title: 'Проектирование модели данных',
-            description: 'Разработал схему БД, позволяющую одному пользователю иметь несколько активных устройств. Реализовал систему версионирования токенов для поддержки обновлений приложения.'
-          },
-          {
-            title: 'Реализация идемпотентности API',
-            description: 'Внедрил механизм дедупликации на основе Redis. API проверяет уникальные ID запросов, чтобы исключить повторную отправку пушей при сбоях на стороне вызывающего сервиса.'
-          },
-          {
-            title: 'Асинхронная обработка',
-            description: 'Разделил прием запросов и отправку. API валидирует запрос и кладет сообщение в RabbitMQ. Воркеры на Go вычитывают очередь и отправляют пуши параллельно.'
-          },
-          {
-            title: 'Механизм Retry и DLQ',
-            description: 'Реализовал стратегию Exponential Backoff: если внешний сервис (FCM) недоступен, сообщение возвращается в очередь с задержкой. "Битые" сообщения уходят в DLQ для ручного разбора.'
-          },
-          {
-            title: 'Контроль нагрузки',
-            description: 'Чтобы избежать блокировки со стороны Google/Apple, реализовал алгоритм Token Bucket в Redis. Воркеры автоматически снижают скорость отправки при приближении к лимитам провайдера.'
-          }
-        ],
-        challenges: [
-          'Обработка спайков нагрузки во время маркетинговых рассылок.',
-          'Соблюдение Rate Limits внешних провайдеров (Google/Apple), для избежания блокировок.',
-          'Проблема дубликатов сообщений при сетевых сбоях.'
-        ],
-        results: [
-          'Пропускная способность выросла до 50 000 уведомлений в минуту.',
-          'Zero-loss delivery: процент потерянных сообщений снизился с 5% до 0.01% (только невалидные токены).',
-          'Время ответа API на прием рассылки сократилось до 10мс.'
-        ]
-      }
-    ]
-  }
+    name: 'RedLab.Dev',
+    meta: 'Intern to junior · Apr 2023 – Jul 2024',
+    note: 'Started the admin panel and the merchant back office, which I still build at AltPay.',
+    items: [],
+  },
 ];
+
+export const product = {
+  name: 'Folarch',
+  tagline: 'Draw it. Write it.',
+  taglineAccent: 'Both stay in step.',
+  desc: 'A whiteboard for software architecture where every box is also a line of code. Move a box and the code moves with it; edit the code and the drawing follows. I build it alongside my contract work.',
+  url: 'https://folarch.tech',
+  urlLabel: 'Open folarch.tech',
+};
+
+export const whereabouts = {
+  text: 'I work on contract, and nothing holds me in one place. If your team is in the US, I can fly in for a kickoff, spend a few months working from your city, or move for the right long-term role.',
+  points: [
+    'Contract, full-time or part-time',
+    'Remote from Belgrade, on site with you, or relocation',
+    'When remote: CET, so my afternoon overlaps your morning',
+  ],
+};
+
+export const about =
+  'Bachelor’s degree in Informatics and Computer Engineering from MPEI, Moscow. Russian is my native language, and I work in English every day. Away from the keyboard I play chess.';

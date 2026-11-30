@@ -1,6 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-
-export type Season = 'winter' | 'spring' | 'summer' | 'autumn';
+import React, { useEffect, useRef } from 'react';
+import { getCurrentSeason, type Season } from './season';
 
 interface SeasonEffectProps {
   isVisible: boolean;
@@ -17,35 +16,11 @@ interface Particle {
   angle: number;
 }
 
-const getCurrentSeason = (): Season => {
-  const month = new Date().getMonth(); 
-  
-  if (month === 11 || month === 0 || month === 1) return 'winter';
-  
-  
-  if (month >= 2 && month <= 4) return 'spring';
-  
-  
-  if (month >= 5 && month <= 7) return 'summer';
-  
-  
-  return 'autumn';
-};
-
 const SeasonEffect: React.FC<SeasonEffectProps> = ({ isVisible, type }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   
   // Если type передали в пропсах — берем его, если нет — вычисляем сами
-  const [activeSeason, setActiveSeason] = useState<Season>(type || getCurrentSeason());
-
-  // Следим за изменением пропа type (если вдруг захотим переключить вручную)
-  useEffect(() => {
-    if (type) {
-      setActiveSeason(type);
-    } else {
-      setActiveSeason(getCurrentSeason());
-    }
-  }, [type]);
+  const activeSeason: Season = type ?? getCurrentSeason();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -57,7 +32,7 @@ const SeasonEffect: React.FC<SeasonEffectProps> = ({ isVisible, type }) => {
     const particles: Particle[] = [];
     
     const config = {
-      winter: { count: 150, color: () => '#ffffff', size: 0.5 },
+      winter: { count: 150, color: () => '#9db4cc', size: 0.5 },
       spring: { count: 80, color: () => '#ffb7c5', size: 2 }, 
       summer: { count: 100, color: () => '#ffdb58', size: 1 }, 
       autumn: { count: 60, color: () => ['#d35400', '#e67e22', '#f1c40f'][Math.floor(Math.random() * 3)], size: 3 }
