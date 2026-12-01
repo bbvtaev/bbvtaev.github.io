@@ -22,6 +22,8 @@ export interface Team {
   name: string;
   meta: string;
   href?: string;
+  /** Company logo, shown next to the cursor while hovering the name. */
+  logo?: string;
   /** A line under the company name. */
   note?: string;
   items: WorkItem[];
@@ -29,9 +31,16 @@ export interface Team {
 
 export const profile = {
   shortName: 'Bakar',
+  /** Shown in a bubble when hovering the name in the header. */
+  nameNote: 'Yeah, not a common one. Turkish, as it seems.',
   /** A friendly line above the title: what this page is for. */
   note: 'Use this page to get to know me before an interview, or just because you’re curious :)',
   title: 'IT specialist',
+  /** Shown in a bubble when hovering this word of the title. */
+  titleNote: {
+    word: 'specialist',
+    text: 'Someone you can hand any part of the system to,\nfrom the first sketch to the code that runs it.',
+  },
   sub: 'Architecture, backend and the whole workflow, end to end.',
   lead: 'I’ve moved to Serbia, and now I’m looking for the next big step: a long-term contract with a US team building something serious. I want to be the person you hand the hardest part of the system to, from the architecture to the code that runs it.',
   /** The header avatar: shown small, grows on hover. */
@@ -49,6 +58,8 @@ export const profile = {
 export const teams: Team[] = [
   {
     name: 'AltPay',
+    href: 'https://altpay.tech',
+    logo: '/logos/altpay.svg',
     meta: 'Contract · Aug 2024 – now',
     items: [
       { name: 'Traders platform', note: 'New P2P product' },
@@ -60,7 +71,9 @@ export const teams: Team[] = [
     ],
   },
   {
-    name: 'RedLab.Dev',
+    name: 'RedLab',
+    href: 'https://redlab.dev/',
+    logo: '/logos/redlab.svg',
     meta: 'Intern to junior · Apr 2023 – Jul 2024',
     note: 'Started the admin panel and the merchant back office, which I still build at AltPay.',
     items: [],
@@ -74,6 +87,8 @@ export const product = {
   desc: 'A whiteboard for software architecture where every box is also a line of code. Move a box and the code moves with it; edit the code and the drawing follows. I build it alongside my contract work.',
   url: 'https://folarch.tech',
   urlLabel: 'Open folarch.tech',
+  /** Plays next to the cursor while hovering the Folarch card. */
+  video: '/folarch.mp4',
 };
 
 export const whereabouts = {
