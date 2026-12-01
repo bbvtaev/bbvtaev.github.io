@@ -3,15 +3,38 @@ import { about, product, profile, teams, whereabouts, type Team, type WorkItem }
 import { ArrowIcon, SendIcon } from '../../components/Icons';
 import { newTab } from '../../components/links';
 import { ProjectDrawer } from '../../components/ProjectDrawer';
+import { CursorPreview } from '../../components/CursorPreview';
 
-const TeamHead = ({ team, divided }: { team: Team; divided: boolean }) => (
-  <div className={divided ? 'team__head team__head--divided' : 'team__head'}>
-    {team.href
-      ? <a className="team__name" href={team.href}>{team.name} →</a>
-      : <span className="team__name">{team.name}</span>}
-    <span className="team__meta">{team.meta}</span>
-  </div>
-);
+const TeamHead = ({ team, divided }: { team: Team; divided: boolean }) => {
+  const name = team.href
+    ? <a className="team__name" href={team.href} {...newTab}>{team.name}</a>
+    : <span className="team__name">{team.name}</span>;
+  return (
+    <div className={divided ? 'team__head team__head--divided' : 'team__head'}>
+      {team.logo
+        ? <CursorPreview as="span" placement="side" boxClassName="cursor-preview--logo" preview={<img src={team.logo} alt="" />}>{name}</CursorPreview>
+        : name}
+      <span className="team__meta">{team.meta}</span>
+    </div>
+  );
+};
+
+// The title, with a hover bubble on one word. The bubble is left out of the heading's accessible name.
+const TitleWithNote = () => {
+  const { title, titleNote } = profile;
+  const at = title.indexOf(titleNote.word);
+  if (at < 0) return title;
+  return (
+    <>
+      {title.slice(0, at)}
+      <span className="tip-host">
+        {titleNote.word}
+        <span className="tip tip--wide" aria-hidden="true">{titleNote.text}</span>
+      </span>
+      {title.slice(at + titleNote.word.length)}
+    </>
+  );
+};
 
 export const Home = () => {
   const [selected, setSelected] = useState<{ team: Team; item: WorkItem } | null>(null);
@@ -40,7 +63,7 @@ export const Home = () => {
       <section className="hero" aria-labelledby="title">
         <div className="hero__title">
           <p className="hero__note">{profile.note}</p>
-          <h1 id="title">{profile.title}</h1>
+          <h1 id="title"><TitleWithNote /></h1>
           <p className="hero__sub">{profile.sub}</p>
         </div>
         <p className="hero__lead">{profile.lead}</p>
@@ -83,7 +106,10 @@ export const Home = () => {
 
       <section id="folarch" aria-labelledby="folarch-title">
         <h2 id="folarch-title">My own product</h2>
-        <div className="product">
+        <CursorPreview
+          className="product"
+          preview={<video src={product.video} muted loop playsInline preload="auto" />}
+        >
           <div className="product__brand">
             <svg width="22" height="28" viewBox="0 0 24 32" role="img" aria-label="Folarch logo">
               <path d="M4 30C1 19 7 6 20 2c3 12-3 25-16 28z" fill="#18181B" />
@@ -96,7 +122,7 @@ export const Home = () => {
             {product.urlLabel}
             <ArrowIcon />
           </a>
-        </div>
+        </CursorPreview>
       </section>
 
       <section aria-labelledby="where-title">

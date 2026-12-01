@@ -32,7 +32,7 @@ const SeasonEffect: React.FC<SeasonEffectProps> = ({ isVisible, type }) => {
     const particles: Particle[] = [];
     
     const config = {
-      winter: { count: 150, color: () => '#9db4cc', size: 0.5 },
+      winter: { count: 160, color: () => ['#6f8cab', '#7f9bb8', '#94acc6'][Math.floor(Math.random() * 3)], size: 2 },
       spring: { count: 80, color: () => '#ffb7c5', size: 2 }, 
       summer: { count: 100, color: () => '#ffdb58', size: 1 }, 
       autumn: { count: 60, color: () => ['#d35400', '#e67e22', '#f1c40f'][Math.floor(Math.random() * 3)], size: 3 }
@@ -119,7 +119,7 @@ const SeasonEffect: React.FC<SeasonEffectProps> = ({ isVisible, type }) => {
         left: 0,
         pointerEvents: 'none',
         zIndex: 9999,
-        opacity: isVisible ? 0.7 : 0,
+        opacity: isVisible ? (activeSeason === 'winter' ? 0.9 : 0.7) : 0,
         transition: 'opacity 1.5s ease-in-out',
       }}
     />

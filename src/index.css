@@ -3,6 +3,7 @@
 html { scroll-behavior: smooth; font-size: 87.5%; } /* everything in rem is 1/8 smaller */
 body {
   margin: 0;
+  min-width: 360px;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.6;
@@ -15,20 +16,39 @@ h1, h2, p, ul, dl { margin: 0; }
 img { display: block; max-width: 100%; }
 
 /* Header */
-.site-header { border-bottom: 1px solid #ECEEF0; }
+.site-header {
+  position: sticky; top: 0; z-index: 20; background: #FFFFFF; border-bottom: 1px solid #ECEEF0;
+  transition: transform 0.25s ease;
+}
+/* Slides up out of view while scrolling down; stays put only while something in it has keyboard focus
+   (:focus-visible), so a mouse click on the particles button doesn't pin it. */
+.site-header--hidden:not(:has(:focus-visible)) { transform: translateY(-100%); }
 .site-header__inner {
   max-width: 920px; margin: 0 auto; padding: 0.75rem 1.5rem;
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem;
 }
 .brand { display: flex; align-items: center; gap: 0.75rem; margin-right: auto; color: #212B36; }
-.brand:hover { color: #212B36; text-decoration: none; }
 .brand span { font-size: 1.25rem; font-weight: 700; }
-.nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
-.nav a { color: #212B36; display: inline-flex; align-items: center; min-height: 36px; }
+/* A rounded bubble shown on hover: about the name in the header, and "specialist" in the title.
+   ".brand .tip" outweighs the ".brand span" text style above. */
+.tip-host { position: relative; }
+.tip, .brand .tip {
+  position: absolute; top: calc(100% + 0.625rem); left: -0.5rem; z-index: 5;
+  width: max-content; max-width: min(300px, calc(100vw - 5rem)); /* never wider than the screen, even while hidden */
+  padding: 0.5rem 0.875rem;
+  border-radius: 14px; background: #F7F5FC; border: 1px solid #E6E0F5;
+  box-shadow: 0 8px 24px rgba(33, 43, 54, 0.1);
+  font-size: 0.875rem; font-weight: 400; line-height: 1.45; letter-spacing: normal; color: #333D47;
+  opacity: 0; transform: translateY(-4px); pointer-events: none;
+  transition: opacity 0.15s, transform 0.15s;
+}
+.tip-host:hover .tip { opacity: 1; transform: none; }
+/* For a longer note: the text breaks where its "\n" is, and the bubble is as wide as the longer line. */
+.tip--wide { max-width: min(420px, calc(100vw - 5rem)); white-space: pre-line; }
 
 /* Layout */
 main { max-width: 500px; margin: 0 auto; padding: 4rem 1.5rem 5rem; display: flex; flex-direction: column; gap: 3.5rem; }
-section { display: flex; flex-direction: column; gap: 1rem; scroll-margin-top: 1.5rem; }
+section { display: flex; flex-direction: column; gap: 1rem; scroll-margin-top: 5.5rem; } /* clears the sticky header */
 h2 { font-size: 1.875rem; line-height: 1.25; font-weight: 700; }
 .muted { color: #5C6670; }
 
@@ -45,8 +65,11 @@ h2 { font-size: 1.875rem; line-height: 1.25; font-weight: 700; }
   min-height: 44px; padding: 0 1.5rem 0 1.375rem; border-radius: 999px;
   background: #5B37B8; color: #FFFFFF; font-weight: 600;
   box-shadow: 0 6px 20px rgba(91, 55, 184, 0.28);
-  transition: background 0.15s, transform 0.15s;
+  outline: 2px solid transparent; outline-offset: 0;
+  transition: background 0.15s, transform 0.15s, outline-color 0.2s, outline-offset 0.2s;
 }
+/* When selected the pill keeps its shape, and the ring eases out around it. */
+.btn-primary:focus-visible { outline-color: #5B37B8; outline-offset: 3px; }
 .btn-primary:hover { background: #4A2C99; color: #FFFFFF; text-decoration: none; transform: translateY(-1px); }
 .link-strong { display: inline-flex; align-items: center; min-height: 36px; font-weight: 500; }
 
@@ -56,6 +79,8 @@ h2 { font-size: 1.875rem; line-height: 1.25; font-weight: 700; }
 .team__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; }
 .team__head--divided { padding-top: 1rem; border-top: 1px solid #ECEEF0; }
 .team__name { font-size: 1.25rem; font-weight: 700; }
+/* A linked company name looks the same as a plain one: it just opens the site on click. */
+a.team__name, a.team__name:hover { color: inherit; text-decoration: none; }
 .team__meta { font-size: 0.9375rem; color: #5C6670; }
 .team__note { color: #333D47; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0.625rem; }
@@ -79,6 +104,18 @@ h2 { font-size: 1.875rem; line-height: 1.25; font-weight: 700; }
 .product__tagline { font-size: 1.25rem; line-height: 1.4; font-weight: 600; }
 .product__tagline em { font-style: normal; color: #5B37B8; }
 .product p { color: #333D47; }
+/* A preview that follows the cursor (CursorPreview): the Folarch video, company logos. */
+.cursor-preview {
+  position: fixed; top: 0; left: 0; z-index: 50; display: block;
+  border-radius: 14px; overflow: hidden; pointer-events: none;
+  background: #FFFFFF; box-shadow: 0 12px 32px rgba(33, 43, 54, 0.18);
+  opacity: 0; transition: opacity 0.2s;
+}
+.cursor-preview--shown { opacity: 1; }
+.cursor-preview video { display: block; width: 240px; height: 240px; object-fit: cover; }
+/* Logos float bare: no card, just the mark. */
+.cursor-preview--logo { background: none; box-shadow: none; border-radius: 0; }
+.cursor-preview--logo img { display: block; width: auto; height: 28px; }
 .btn-dark {
   align-self: flex-start; display: inline-flex; align-items: center; gap: 0.5rem;
   min-height: 38px; padding: 0 1.125rem; border-radius: 999px;
@@ -102,14 +139,19 @@ h2 { font-size: 1.875rem; line-height: 1.25; font-weight: 700; }
   main { padding-top: 2.5rem; gap: 3rem; }
   .hero h1 { font-size: 2.125rem; }
   .hero__lead { font-size: 1.125rem; }
+  /* The title's bubble spans the whole column, not just from the word, so the note fits in two lines. */
+  .hero h1 { position: relative; }
+  .hero h1 .tip-host { position: static; }
+  .tip--wide { max-width: calc(100% + 1rem); }
 }
 
 /* Additions to the design */
-a:focus-visible, button:focus-visible { outline: 2px solid #5B37B8; outline-offset: 3px; border-radius: 6px; }
-.site-footer__end { display: inline-flex; align-items: center; gap: 0.75rem; }
+/* :where() keeps this rule weakest, so a button's own rounding (the pill, the cards) wins
+   and the ring follows its shape; only plain links fall back to 6px. */
+:where(a, button):focus-visible { outline: 2px solid #5B37B8; outline-offset: 3px; border-radius: 6px; }
 .season-toggle {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 28px; height: 28px; padding: 0; border: 0; border-radius: 999px;
+  width: 28px; height: 28px; padding: 0; border: 0; border-radius: 8px;
   background: transparent; color: #5C6670; cursor: pointer;
   transition: color 0.15s, background 0.15s;
 }
