@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { profile, type Team, type WorkItem } from '../data';
-import { CloseIcon, SendIcon } from './Icons';
+import { CloseIcon } from './Icons';
+import { WriteButton } from './WriteButton';
 import { newTab } from './links';
 
 interface Props {
@@ -74,10 +75,7 @@ export const ProjectDrawer = ({ team, item, open, onClose }: Props) => {
             <div className="drawer__ask">
               <p>Want to hear more about this project? I’m happy to walk you through it.</p>
               <div className="hero__actions">
-                <a className="btn-primary" href={`mailto:${profile.email}`}>
-                  <SendIcon />
-                  Write to me
-                </a>
+                <WriteButton />
                 <a className="link-strong" href={profile.telegram.href} {...newTab}>or Telegram</a>
               </div>
             </div>

@@ -1,13 +1,14 @@
 import { Fragment, useCallback, useEffect, useState } from 'react';
 import { about, aboutLink, product, profile, teams, whereabouts, type Team, type WorkItem } from '../../data';
-import { ArrowIcon, SendIcon } from '../../components/Icons';
+import { ArrowIcon } from '../../components/Icons';
+import { WriteButton } from '../../components/WriteButton';
 import { newTab } from '../../components/links';
 import { ProjectDrawer } from '../../components/ProjectDrawer';
 import { CursorPreview } from '../../components/CursorPreview';
 
 const TeamHead = ({ team, divided }: { team: Team; divided: boolean }) => {
   const name = team.href
-    ? <a className="team__name" href={team.href} {...newTab}>{team.name}</a>
+    ? <a className="team__name text-link" href={team.href} {...newTab}>{team.name}</a>
     : <span className="team__name">{team.name}</span>;
   return (
     <div className={divided ? 'team__head team__head--divided' : 'team__head'}>
@@ -27,10 +28,7 @@ const TitleWithNote = () => {
   return (
     <>
       {title.slice(0, at)}
-      <span className="tip-host">
-        {titleNote.word}
-        <span className="tip tip--wide" aria-hidden="true">{titleNote.text}</span>
-      </span>
+      <span className="tip-host tip-host--wide" data-tip={titleNote.text}>{titleNote.word}</span>
       {title.slice(at + titleNote.word.length)}
     </>
   );
@@ -78,15 +76,12 @@ export const Home = () => {
       <section className="hero" aria-labelledby="title">
         <div className="hero__title">
           <p className="hero__note">{profile.note}</p>
-          <h1 id="title"><TitleWithNote /></h1>
+          <h1 id="title" className="hero__line"><TitleWithNote /><span className="hero__area"> · {profile.titleArea}</span></h1>
           <p className="hero__sub">{profile.sub}</p>
         </div>
         <p className="hero__lead">{profile.lead}</p>
         <div className="hero__actions">
-          <a className="btn-primary" href={`mailto:${profile.email}`}>
-            <SendIcon />
-            Write to me
-          </a>
+          <WriteButton />
           <a className="link-strong" href={profile.telegram.href} {...newTab}>or Telegram {profile.telegram.label}</a>
         </div>
       </section>

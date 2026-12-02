@@ -29,10 +29,17 @@ img { display: block; max-width: 100%; }
 }
 .brand { display: flex; align-items: center; gap: 0.75rem; margin-right: auto; color: #212B36; }
 .brand span { font-size: 1.25rem; font-weight: 700; }
-/* A rounded bubble shown on hover: about the name in the header, and "specialist" in the title.
-   ".brand .tip" outweighs the ".brand span" text style above. */
-.tip-host { position: relative; }
-.tip, .brand .tip {
+/* The word itself gets a faint dotted underline: "there's a note here", unlike the solid underline of a link. */
+.tip-host {
+  position: relative;
+  text-decoration: underline dotted #BDAEE4; text-decoration-thickness: max(1px, 0.07em); text-underline-offset: 0.22em;
+  transition: text-decoration-color 0.15s;
+}
+.tip-host:hover { text-decoration-color: #5B37B8; }
+/* A rounded bubble shown on hover, with the text from data-tip. It is drawn here and is not text in the page:
+   real text after the word made a double-click select past the word, into the next paragraph. */
+.tip-host::after {
+  content: attr(data-tip);
   position: absolute; top: calc(100% + 0.625rem); left: -0.5rem; z-index: 5;
   width: max-content; max-width: min(300px, calc(100vw - 5rem)); /* never wider than the screen, even while hidden */
   padding: 0.5rem 0.875rem;
@@ -40,15 +47,16 @@ img { display: block; max-width: 100%; }
   box-shadow: 0 8px 24px rgba(33, 43, 54, 0.1);
   font-size: 0.875rem; font-weight: 400; line-height: 1.45; letter-spacing: normal; color: #333D47;
   opacity: 0; transform: translateY(-4px); pointer-events: none;
-  user-select: none; -webkit-user-select: none; /* selecting or copying the name leaves the bubble out */
   transition: opacity 0.15s, transform 0.15s;
 }
-.tip-host:hover .tip { opacity: 1; transform: none; }
+.tip-host:hover::after { opacity: 1; transform: none; }
 /* Opens above its word, for the footer at the bottom of the page. */
-.tip--up { top: auto; bottom: calc(100% + 0.625rem); transform: translateY(4px); }
-.tip-host:hover .tip--up { transform: none; }
+.tip-host--up::after { top: auto; bottom: calc(100% + 0.625rem); transform: translateY(4px); }
+.tip-host--up:hover::after { transform: none; }
 /* For a longer note: the text breaks where its "\n" is, and the bubble is as wide as the longer line. */
-.tip--wide { max-width: min(420px, calc(100vw - 5rem)); white-space: pre-line; }
+.tip-host--wide::after { max-width: min(420px, calc(100vw - 5rem)); white-space: pre-line; }
+/* Keeps the note out of the heading a screen reader announces. */
+.hero h1 .tip-host::after { content: attr(data-tip) / ""; }
 
 /* Layout */
 main { max-width: 500px; margin: 0 auto; padding: 4rem 1.5rem 5rem; display: flex; flex-direction: column; gap: 3.5rem; }
@@ -58,28 +66,38 @@ h2 { font-size: 1.875rem; line-height: 1.25; font-weight: 700; }
 
 /* Hero */
 .hero { gap: 1.75rem; }
-.hero__title { display: flex; flex-direction: column; gap: 0.5rem; }
+.hero__title { display: flex; flex-direction: column; gap: 0.5rem; container-type: inline-size; }
 .hero__note { font-size: 0.9375rem; color: #5C6670; margin-bottom: 0.5rem; text-wrap: balance; }
 .hero h1 { font-size: 2.5rem; line-height: 1.15; font-weight: 700; }
+/* The home title, on one line at any width: sized from the column (cqi), so a longer title needs a smaller number. */
+.hero h1.hero__line { font-size: 5.15cqi; line-height: 1.25; white-space: nowrap; }
+.hero__area { font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif; font-weight: 400; }
 .hero__sub { font-size: 1.125rem; color: #5C6670; }
 .hero__lead { font-size: 1.25rem; line-height: 1.55; }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
 .btn-primary {
   display: inline-flex; align-items: center; gap: 0.625rem;
-  min-height: 44px; padding: 0 1.5rem 0 1.375rem; border-radius: 999px;
+  min-height: 44px; padding: 0 1.5rem 0 1.375rem; border-radius: 22px; /* half the height, not 999px, so the corners can ease */
   background: #5B37B8; color: #FFFFFF; font-weight: 600;
   box-shadow: 0 6px 20px rgba(91, 55, 184, 0.28);
-  outline: 2px solid transparent; outline-offset: 0;
-  transition: background 0.15s, transform 0.15s, outline-color 0.2s, outline-offset 0.2s;
+  outline: 1px solid transparent; outline-offset: 0;
+  transition: background 0.15s, outline-color 0.15s, outline-offset 0.15s, border-radius 0.15s;
 }
-/* When selected the pill keeps its shape, and the ring eases out around it. */
-.btn-primary:focus-visible { outline-color: #5B37B8; outline-offset: 3px; }
-.btn-primary:hover { background: #4A2C99; color: #FFFFFF; text-decoration: none; transform: translateY(-1px); }
-/* A link that reads as plain text, marked only by its underline. */
-.text-link, .text-link:hover { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-.text-link { text-decoration-color: #C5CBD1; transition: text-decoration-color 0.15s; }
+/* When selected the pill squares off into a rounded rectangle, and the ring eases out around it. */
+.btn-primary:focus-visible { outline-color: #5B37B8; outline-offset: 3px; border-radius: 6px; }
+.btn-primary:hover { background: #4A2C99; color: #FFFFFF; text-decoration: none; }
+/* A link that reads as plain text, marked only by its underline: a hairline, the same for bold and regular text. */
+.text-link, .text-link:hover { color: inherit; text-decoration: underline; text-decoration-thickness: 0.5px; text-underline-offset: 3px; }
+.text-link { text-decoration-color: #C5CBD1; transition: text-decoration-color 0.15s, outline-offset 0.1s; }
 .text-link:hover { text-decoration-color: currentColor; }
-.link-strong { display: inline-flex; align-items: center; min-height: 36px; font-weight: 500; }
+/* The side padding is only room for the selection ring; the negative margin keeps the text where it was. */
+.link-strong {
+  display: inline-flex; align-items: center; width: fit-content; min-height: 36px; font-weight: 500;
+  padding: 0 0.75rem; margin: 0 -0.75rem; border-radius: 6px;
+  outline: 1px solid transparent; outline-offset: -1px;
+  transition: outline-color 0.1s, outline-offset 0.1s;
+}
+.link-strong:focus-visible { outline-color: #5B37B8; outline-offset: 0; }
 
 /* Work */
 .work { gap: 2rem; }
@@ -87,8 +105,6 @@ h2 { font-size: 1.875rem; line-height: 1.25; font-weight: 700; }
 .team__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; }
 .team__head--divided { padding-top: 1rem; border-top: 1px solid #ECEEF0; }
 .team__name { font-size: 1.25rem; font-weight: 700; }
-/* A linked company name looks the same as a plain one: it just opens the site on click. */
-a.team__name, a.team__name:hover { color: inherit; text-decoration: none; }
 .team__meta { font-size: 0.9375rem; color: #5C6670; }
 .team__note { color: #333D47; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0.625rem; }
@@ -150,13 +166,23 @@ a.team__name, a.team__name:hover { color: inherit; text-decoration: none; }
   /* The title's bubble spans the whole column, not just from the word, so the note fits in two lines. */
   .hero h1 { position: relative; }
   .hero h1 .tip-host { position: static; }
-  .tip--wide { max-width: calc(100% + 1rem); }
+  .tip-host--wide::after { max-width: calc(100% + 1rem); }
 }
 
 /* Additions to the design */
-/* :where() keeps this rule weakest, so a button's own rounding (the pill, the cards) wins
+/* :where() keeps this rule weakest, so a button's own rounding (the cards, the dark pill) wins
    and the ring follows its shape; only plain links fall back to 6px. */
-:where(a, button):focus-visible { outline: 2px solid #5B37B8; outline-offset: 3px; border-radius: 6px; }
+:where(a:focus-visible, button:focus-visible) { outline: 2px solid #5B37B8; outline-offset: 3px; border-radius: 6px; }
+/* Links get a thinner line that eases out. In a sentence it stays close, so it doesn't cut through the words around.
+   The browser adds the offset to the corners, so each radius is chosen to come out at the 6px of .link-strong. */
+/* 0.1s: any slower felt sluggish. The offset without selection is where the ring starts: 1px short,
+   the smallest step there is (Chrome rounds offsets to whole pixels). */
+:where(a) { outline-offset: 1px; transition: outline-offset 0.1s; }
+a.team__name { outline-offset: 5px; }
+.btn-dark { outline-offset: 2px; }
+:where(a:focus-visible) { outline-width: 1px; outline-offset: 2px; border-radius: 4px; }
+a.team__name:focus-visible { outline-offset: 6px; border-radius: 2px; }
+.btn-dark:focus-visible { outline-offset: 3px; }
 .season-toggle {
   display: inline-flex; align-items: center; justify-content: center;
   width: 28px; height: 28px; padding: 0; border: 0; border-radius: 8px;
