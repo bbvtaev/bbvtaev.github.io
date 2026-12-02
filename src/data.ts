@@ -35,10 +35,12 @@ export const profile = {
   nameNote: 'Yeah, not a common one. Turkish, as it seems.',
   /** A friendly line above the title: what this page is for. */
   note: 'Use this page to get to know me before an interview, or just because you’re curious :)',
-  title: 'IT specialist',
+  title: 'Backend Engineer',
+  /** Follows the title on the same line, in a thinner weight. */
+  titleArea: 'Fintech & Payments',
   /** Shown in a bubble when hovering this word of the title. */
   titleNote: {
-    word: 'specialist',
+    word: 'Engineer',
     text: 'Someone you can hand any part of the system to,\nfrom the first sketch to the code that runs it.',
   },
   sub: 'Architecture, backend and the whole workflow, end to end.',

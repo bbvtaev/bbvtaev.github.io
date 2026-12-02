@@ -41,10 +41,7 @@ export const SiteLayout = ({ children, ...season }: SeasonProps & { children: Re
 
     <footer className="site-footer">
       <div className="site-footer__inner">
-        <span className="tip-host">
-          © 2026 bbvtaev.me
-          <span className="tip tip--up" role="tooltip">No rights reserved, actually.</span>
-        </span>
+        <span className="tip-host tip-host--up" data-tip="No rights reserved, actually.">© 2026 bbvtaev.me</span>
         <span>Currently: {profile.location}</span>
       </div>
     </footer>
@@ -58,10 +55,7 @@ const SiteHeader = (season: SeasonProps) => {
       <div className="site-header__inner">
         <div className="brand">
           <Avatar />
-          <span className="tip-host">
-            {profile.shortName}
-            <span className="tip" role="tooltip">{profile.nameNote}</span>
-          </span>
+          <span className="tip-host" data-tip={profile.nameNote}>{profile.shortName}</span>
         </div>
         <SeasonToggle {...season} />
       </div>
