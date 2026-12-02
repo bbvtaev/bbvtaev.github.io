@@ -40,9 +40,13 @@ img { display: block; max-width: 100%; }
   box-shadow: 0 8px 24px rgba(33, 43, 54, 0.1);
   font-size: 0.875rem; font-weight: 400; line-height: 1.45; letter-spacing: normal; color: #333D47;
   opacity: 0; transform: translateY(-4px); pointer-events: none;
+  user-select: none; -webkit-user-select: none; /* selecting or copying the name leaves the bubble out */
   transition: opacity 0.15s, transform 0.15s;
 }
 .tip-host:hover .tip { opacity: 1; transform: none; }
+/* Opens above its word, for the footer at the bottom of the page. */
+.tip--up { top: auto; bottom: calc(100% + 0.625rem); transform: translateY(4px); }
+.tip-host:hover .tip--up { transform: none; }
 /* For a longer note: the text breaks where its "\n" is, and the bubble is as wide as the longer line. */
 .tip--wide { max-width: min(420px, calc(100vw - 5rem)); white-space: pre-line; }
 
@@ -71,6 +75,10 @@ h2 { font-size: 1.875rem; line-height: 1.25; font-weight: 700; }
 /* When selected the pill keeps its shape, and the ring eases out around it. */
 .btn-primary:focus-visible { outline-color: #5B37B8; outline-offset: 3px; }
 .btn-primary:hover { background: #4A2C99; color: #FFFFFF; text-decoration: none; transform: translateY(-1px); }
+/* A link that reads as plain text, marked only by its underline. */
+.text-link, .text-link:hover { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.text-link { text-decoration-color: #C5CBD1; transition: text-decoration-color 0.15s; }
+.text-link:hover { text-decoration-color: currentColor; }
 .link-strong { display: inline-flex; align-items: center; min-height: 36px; font-weight: 500; }
 
 /* Work */

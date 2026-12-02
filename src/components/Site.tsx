@@ -41,8 +41,11 @@ export const SiteLayout = ({ children, ...season }: SeasonProps & { children: Re
 
     <footer className="site-footer">
       <div className="site-footer__inner">
-        <span>© 2026 bbvtaev.me</span>
-        <span>{profile.location}</span>
+        <span className="tip-host">
+          © 2026 bbvtaev.me
+          <span className="tip tip--up" role="tooltip">No rights reserved, actually.</span>
+        </span>
+        <span>Currently: {profile.location}</span>
       </div>
     </footer>
   </>
