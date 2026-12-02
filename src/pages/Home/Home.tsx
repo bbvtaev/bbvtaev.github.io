@@ -1,5 +1,5 @@
 import { Fragment, useCallback, useEffect, useState } from 'react';
-import { about, product, profile, teams, whereabouts, type Team, type WorkItem } from '../../data';
+import { about, aboutLink, product, profile, teams, whereabouts, type Team, type WorkItem } from '../../data';
 import { ArrowIcon, SendIcon } from '../../components/Icons';
 import { newTab } from '../../components/links';
 import { ProjectDrawer } from '../../components/ProjectDrawer';
@@ -32,6 +32,21 @@ const TitleWithNote = () => {
         <span className="tip tip--wide" aria-hidden="true">{titleNote.text}</span>
       </span>
       {title.slice(at + titleNote.word.length)}
+    </>
+  );
+};
+
+// The About paragraph, with the university part as a plain underlined link that shows its logo on hover.
+const AboutText = () => {
+  const at = about.indexOf(aboutLink.text);
+  if (at < 0) return about;
+  return (
+    <>
+      {about.slice(0, at)}
+      <CursorPreview as="span" placement="side" boxClassName="cursor-preview--logo" preview={<img src={aboutLink.logo} alt="" />}>
+        <a className="text-link" href={aboutLink.href} {...newTab}>{aboutLink.text}</a>
+      </CursorPreview>
+      {about.slice(at + aboutLink.text.length)}
     </>
   );
 };
@@ -135,7 +150,7 @@ export const Home = () => {
 
       <section id="about" aria-labelledby="about-title">
         <h2 id="about-title">About</h2>
-        <p>{about}</p>
+        <p><AboutText /></p>
       </section>
 
       <section id="contact" aria-labelledby="contact-title">

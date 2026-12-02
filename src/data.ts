@@ -102,3 +102,9 @@ export const whereabouts = {
 
 export const about =
   'Bachelor’s degree in Informatics and Computer Engineering from MPEI, Moscow. Russian is my native language, and I work in English every day. Away from the keyboard I play chess.';
+/** The part of `about` that links to the university, with its logo shown next to the cursor on hover. */
+export const aboutLink = {
+  text: 'Informatics and Computer Engineering from MPEI, Moscow',
+  href: 'https://mpei.ru/lang/en/',
+  logo: '/logos/mpei.svg',
+};
