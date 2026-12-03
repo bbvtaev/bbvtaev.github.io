@@ -2,6 +2,8 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { SeasonIcon } from './Icons';
 import { seasonLabels, type Season } from '../season';
 import { profile } from '../data';
+import { CursorPreview } from './CursorPreview';
+import { newTab } from './links';
 
 export interface SeasonProps {
   season: Season;
@@ -42,7 +44,19 @@ export const SiteLayout = ({ children, ...season }: SeasonProps & { children: Re
     <footer className="site-footer">
       <div className="site-footer__inner">
         <span className="tip-host tip-host--up" data-tip="No rights reserved, actually.">© 2026 bbvtaev.me</span>
-        <span>Currently: {profile.location}</span>
+        <CursorPreview
+          as="span"
+          className="hint"
+          boxClassName="cursor-preview--map"
+          preview={(
+            <>
+              <img src={profile.locationMap.src} alt="" />
+              <span className="map-pin" style={{ left: `${profile.locationMap.pin[0]}%`, top: `${profile.locationMap.pin[1]}%` }} />
+            </>
+          )}
+        >
+          Currently: {profile.location}
+        </CursorPreview>
       </div>
     </footer>
   </>
@@ -57,6 +71,11 @@ const SiteHeader = (season: SeasonProps) => {
           <Avatar />
           <span className="tip-host" data-tip={profile.nameNote}>{profile.shortName}</span>
         </div>
+        {profile.cv && (
+          <CursorPreview as="span" placement="left" boxClassName="cursor-preview--page" preview={<img src={profile.cvPreview} alt="" />}>
+            <a className="text-link" href={profile.cv} {...newTab}>Résumé</a>
+          </CursorPreview>
+        )}
         <SeasonToggle {...season} />
       </div>
     </header>

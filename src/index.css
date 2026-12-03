@@ -29,13 +29,14 @@ img { display: block; max-width: 100%; }
 }
 .brand { display: flex; align-items: center; gap: 0.75rem; margin-right: auto; color: #212B36; }
 .brand span { font-size: 1.25rem; font-weight: 700; }
-/* The word itself gets a faint dotted underline: "there's a note here", unlike the solid underline of a link. */
-.tip-host {
+/* The word itself gets a faint dotted underline: "there's a note here", unlike the solid underline of a link.
+   .hint is the same mark for text with a cursor preview in place of a bubble. */
+.tip-host, .hint {
   position: relative;
   text-decoration: underline dotted #BDAEE4; text-decoration-thickness: max(1px, 0.07em); text-underline-offset: 0.22em;
   transition: text-decoration-color 0.15s;
 }
-.tip-host:hover { text-decoration-color: #5B37B8; }
+.tip-host:hover, .hint:hover { text-decoration-color: #5B37B8; }
 /* A rounded bubble shown on hover, with the text from data-tip. It is drawn here and is not text in the page:
    real text after the word made a double-click select past the word, into the next paragraph. */
 .tip-host::after {
@@ -137,6 +138,34 @@ h2 { font-size: 1.875rem; line-height: 1.25; font-weight: 700; }
 }
 .cursor-preview--shown { opacity: 1; }
 .cursor-preview video { display: block; width: 240px; height: 240px; object-fit: cover; }
+/* The résumé's page, at its own A4 shape. */
+.cursor-preview--page img { display: block; width: 220px; max-width: none; aspect-ratio: 560 / 792; }
+/* GitHub and LeetCode numbers, on their Contact links (StatCards). */
+.cursor-preview--card { width: 250px; padding: 0.875rem 1rem; }
+.stat-card { display: flex; flex-direction: column; gap: 0.625rem; font-size: 0.8125rem; line-height: 1.45; color: #333D47; }
+.stat-card span { display: block; }
+.stat-card .stat-card__head, .stat-card .stat-card__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; }
+.stat-card strong { font-weight: 600; color: #212B36; }
+.stat-card .stat-card__muted { display: inline; color: #5C6670; }
+.stat-card .stat-card__head .stat-card__muted { margin-left: auto; }
+.stat-card .stat-card__lang { margin-left: auto; }
+.stat-card .stat-card__big strong { font-size: 1.375rem; margin-right: 0.125rem; }
+.stat-card .stat-card__bar { display: flex; gap: 2px; height: 6px; border-radius: 3px; overflow: hidden; }
+.stat-card .stat-card__dot { display: inline-block; width: 7px; height: 7px; margin-right: 0.3rem; border-radius: 50%; }
+.stat-card .stat-card__person { display: flex; align-items: center; gap: 0.625rem; }
+.stat-card__person img { width: 38px; height: 38px; flex: none; border-radius: 50%; object-fit: cover; }
+.stat-card .stat-card__person .stat-card__muted { display: block; }
+.stat-card .stat-card__places { display: flex; flex-direction: column; gap: 0.375rem; }
+.stat-card .stat-card__places .stat-card__row { flex-wrap: nowrap; }
+.stat-card__places img { width: 22px; height: 14px; flex: none; object-fit: contain; }
+.stat-card .stat-card__date { font-size: 0.6875rem; color: #8A939C; }
+/* Where I live: a small map of Europe with a pin (the footer's location). */
+.cursor-preview--map { width: 240px; height: 150px; }
+.cursor-preview--map img { display: block; width: 100%; height: 100%; }
+.map-pin {
+  position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px;
+  border-radius: 50%; background: #5B37B8; border: 2px solid #FFFFFF; box-shadow: 0 1px 4px rgba(33, 43, 54, 0.35);
+}
 /* Logos float bare: no card, just the mark. */
 .cursor-preview--logo { background: none; box-shadow: none; border-radius: 0; }
 .cursor-preview--logo img { display: block; width: auto; height: 28px; }

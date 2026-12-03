@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 
 const GAP = 20;
+/** The least space kept between the box and the window's edge. */
+const EDGE = 8;
 /** Gap for 'side' placement: closer, since the preview sits level with the cursor. */
 const SIDE_GAP = 14;
 /** How much of the remaining distance the box covers each frame: lower is smoother and lazier. */
@@ -11,8 +13,11 @@ interface CursorPreviewProps {
   preview: ReactNode;
   /** Extra class for the floating box, e.g. to size it. */
   boxClassName?: string;
-  /** 'corner': below-right of the cursor (default). 'side': just right of the cursor, centred on it vertically. */
-  placement?: 'corner' | 'side';
+  /**
+   * 'corner': below-right of the cursor (default). 'left': below-left.
+   * 'side': just right of the cursor, centred on it vertically.
+   */
+  placement?: 'corner' | 'left' | 'side';
   /** Wrapper element: 'span' to wrap inline content such as a name. */
   as?: 'div' | 'span';
   className?: string;
@@ -49,8 +54,14 @@ export const CursorPreview = ({ preview, boxClassName, placement = 'corner', as:
     const cx = e.clientX;
     const cy = e.clientY;
     const gap = placement === 'side' ? SIDE_GAP : GAP;
-    // Flip to the other side of the cursor near the right edge.
-    const x = cx + gap + w > window.innerWidth ? cx - gap - w : cx + gap;
+    const toLeft = cx - gap - w;
+    const toRight = cx + gap;
+    // Flip to the other side of the cursor near the edge of the window.
+    const flipped = placement === 'left'
+      ? (toLeft < 0 ? toRight : toLeft)
+      : (toRight + w > window.innerWidth ? toLeft : toRight);
+    // In a window too narrow for either side, it stays on screen even if it has to cover the cursor.
+    const x = Math.max(EDGE, Math.min(flipped, window.innerWidth - w - EDGE));
     if (placement === 'side') {
       target.current = { x, y: cy - h / 2 };
       return;
