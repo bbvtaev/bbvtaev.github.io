@@ -1,0 +1,36 @@
+{
+  "github": {
+    "login": "bbvtaev",
+    "repos": 5,
+    "followers": 3,
+    "top": [
+      {
+        "name": "solenix",
+        "description": "Universal User Friendly TSDB",
+        "language": "Go",
+        "stars": 4,
+        "url": "https://github.com/bbvtaev/solenix"
+      },
+      {
+        "name": "LLB",
+        "description": "Learning Language Bot",
+        "language": "Go",
+        "stars": 0,
+        "url": "https://github.com/bbvtaev/LLB"
+      }
+    ],
+    "fetchedAt": "2026-12-03"
+  },
+  "leetcode": {
+    "username": "bbvtaev",
+    "solved": 52,
+    "total": 4129,
+    "easy": 20,
+    "medium": 27,
+    "hard": 5,
+    "languages": [
+      "Go"
+    ],
+    "fetchedAt": "2026-12-03"
+  }
+}

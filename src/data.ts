@@ -48,13 +48,33 @@ export const profile = {
   /** The header avatar: shown small, grows on hover. */
   photo: '/assets/bakar.jpg',
   location: 'Belgrade, Serbia',
+  /**
+   * A small map of Europe, shown while hovering the location in the footer, with a pin at `pin` (left %, top %).
+   * Drawn once from Natural Earth outlines (public domain); moving means a new map.
+   */
+  locationMap: { src: '/europe-map.svg', pin: [60.5, 66.5] },
 
   email: 'bbvtaev@gmail.com',
   phone: { label: '+381 65 3746 170', href: 'tel:+381653746170' },
   telegram: { label: '@bbvtaev', href: 'https://t.me/bbvtaev' },
-  github: undefined as string | undefined,
-  linkedin: undefined as string | undefined,
-  cv: undefined as string | undefined,
+  github: 'https://github.com/bbvtaev' as string | undefined,
+  linkedin: 'https://www.linkedin.com/in/bakar-bataev-4456423a2/' as string | undefined,
+  leetcode: 'https://leetcode.com/u/bbvtaev/' as string | undefined,
+  /** The LinkedIn hover card. LinkedIn has no public API, so this is copied from the profile: update it by hand. */
+  linkedinCard: {
+    name: 'Bakar Bataev',
+    headline: 'Golang Developer, 3+ years · Fintech & Payments',
+    location: 'Belgrade, Serbia',
+    connections: '500+',
+    places: [
+      { name: 'AltPay', logo: '/logos/altpay.svg' },
+      { name: 'Moscow Power Engineering Institute', logo: '/logos/mpei.svg' },
+    ],
+  },
+  /** The résumé PDF, in public/. Linked in the header. */
+  cv: '/Go_Backend_Engineer.pdf' as string | undefined,
+  /** A picture of its page, shown next to the cursor while hovering the link. Remake it when the PDF changes. */
+  cvPreview: '/resume-preview.png',
 };
 
 export const teams: Team[] = [

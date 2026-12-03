@@ -1,10 +1,11 @@
-import { Fragment, useCallback, useEffect, useState } from 'react';
+import { Fragment, useCallback, useEffect, useState, type ReactNode } from 'react';
 import { about, aboutLink, product, profile, teams, whereabouts, type Team, type WorkItem } from '../../data';
 import { ArrowIcon } from '../../components/Icons';
 import { WriteButton } from '../../components/WriteButton';
 import { newTab } from '../../components/links';
 import { ProjectDrawer } from '../../components/ProjectDrawer';
 import { CursorPreview } from '../../components/CursorPreview';
+import { GitHubCard, LeetCodeCard, LinkedInCard } from '../../components/StatCards';
 
 const TeamHead = ({ team, divided }: { team: Team; divided: boolean }) => {
   const name = team.href
@@ -49,6 +50,9 @@ const AboutText = () => {
   );
 };
 
+/** A link under Contact; with a card, it shows next to the cursor on hover. */
+type ExtraLink = { href: string; label: string; card?: ReactNode };
+
 export const Home = () => {
   const [selected, setSelected] = useState<{ team: Team; item: WorkItem } | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -65,11 +69,11 @@ export const Home = () => {
     if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
   }, []);
 
-  const extraLinks = [
-    profile.github && { href: profile.github, label: 'GitHub' },
-    profile.linkedin && { href: profile.linkedin, label: 'LinkedIn' },
-    profile.cv && { href: profile.cv, label: 'CV' },
-  ].filter((l) => !!l);
+  const extraLinks = ([
+    profile.github && { href: profile.github, label: 'GitHub', card: <GitHubCard /> },
+    profile.linkedin && { href: profile.linkedin, label: 'LinkedIn', card: <LinkedInCard /> },
+    profile.leetcode && { href: profile.leetcode, label: 'LeetCode', card: <LeetCodeCard /> },
+  ] as (ExtraLink | '' | undefined)[]).filter((l): l is ExtraLink => !!l);
 
   return (
     <>
@@ -159,7 +163,13 @@ export const Home = () => {
               {extraLinks.map((l, i) => (
                 <Fragment key={l.label}>
                   {i > 0 && ' · '}
-                  <a href={l.href} {...newTab}>{l.label}</a>
+                  {l.card
+                    ? (
+                      <CursorPreview as="span" boxClassName="cursor-preview--card" preview={l.card}>
+                        <a href={l.href} {...newTab}>{l.label}</a>
+                      </CursorPreview>
+                    )
+                    : <a href={l.href} {...newTab}>{l.label}</a>}
                 </Fragment>
               ))}
             </li>
